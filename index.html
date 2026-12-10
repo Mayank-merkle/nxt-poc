@@ -4,5 +4,37 @@
 <body>
   <h1>Hello, world</h1>
   <p>Barebones demo repo for LoopCoreNXT24Innovator's cloud workspace cloning POC.</p>
+  
+  <!-- Tagline: XSS Risk Warning - This element uses textContent assignment to prevent XSS.
+       If the tagline source changes to accept user input or external data,
+       ensure proper sanitization is in place before assignment. -->
+  <p id="tagline" class="tagline"></p>
+  
+  <footer>
+    <!-- Timestamp Exposure Risk: This timestamp reveals information about deployment/generation time.
+         In security-sensitive contexts, consider whether this metadata disclosure is acceptable.
+         Format: UTC without milliseconds (ISO 8601 up to seconds precision) -->
+    <p>Last updated: <span id="timestamp"></span></p>
+  </footer>
+
+  <script>
+    // T1, T4: Tagline injection using textContent (safe from XSS)
+    // WARNING: If tagline source changes from static to dynamic/user-controlled,
+    // review for XSS vulnerabilities
+    const taglineElement = document.getElementById('tagline');
+    if (taglineElement) {
+      taglineElement.textContent = 'Demonstrating cloud workspace cloning for modern CI/CD pipelines';
+    }
+
+    // T3, T5: Timestamp injection with UTC formatting (no milliseconds)
+    // WARNING: Timestamp exposure may reveal deployment patterns or build frequency
+    const timestampElement = document.getElementById('timestamp');
+    if (timestampElement) {
+      // Generate current UTC timestamp in ISO 8601 format without milliseconds
+      const now = new Date();
+      const utcTimestamp = now.toISOString().split('.')[0] + 'Z';
+      timestampElement.textContent = utcTimestamp;
+    }
+  </script>
 </body>
 </html>
