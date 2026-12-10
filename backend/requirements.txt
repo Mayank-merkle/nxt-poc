@@ -1,0 +1,9 @@
+"""
+Backend requirements for pagination removal
+"""
+Flask==2.3.0
+Flask-SQLAlchemy==3.0.5
+SQLAlchemy==2.0.19
+pytest==7.4.0
+pytest-cov==4.1.0
+selenium==4.11.0

@@ -1,0 +1,144 @@
+/**
+ * ItemsList Component Styles
+ * Task T4: Styles for unpaginated list view (no pagination controls)
+ */
+
+.items-list-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+.items-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.items-list-header h2 {
+  margin: 0;
+  font-size: 24px;
+  color: #333;
+}
+
+.items-list-info {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  font-size: 14px;
+  color: #666;
+}
+
+.virtualization-badge {
+  background-color: #4CAF50;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.items-list-content {
+  background-color: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.items-regular-list {
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.items-virtual-list {
+  border: none !important;
+}
+
+.item-row {
+  display: grid;
+  grid-template-columns: 150px 1fr 150px 100px;
+  gap: 15px;
+  padding: 15px;
+  border-bottom: 1px solid #f0f0f0;
+  align-items: center;
+  transition: background-color 0.2s;
+}
+
+.item-row:hover {
+  background-color: #f5f5f5;
+}
+
+.item-row.virtualized {
+  box-sizing: border-box;
+}
+
+.item-id {
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  color: #666;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.item-name {
+  font-weight: 500;
+  color: #333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.item-created {
+  font-size: 14px;
+  color: #666;
+}
+
+.item-status {
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #4CAF50;
+}
+
+.items-list-footer {
+  margin-top: 15px;
+  padding: 10px;
+  text-align: center;
+  font-size: 14px;
+  color: #666;
+  background-color: #f9f9f9;
+  border-radius: 4px;
+}
+
+.items-list-loading,
+.items-list-error {
+  text-align: center;
+  padding: 40px;
+  font-size: 16px;
+  color: #666;
+}
+
+.items-list-error {
+  color: #d32f2f;
+}
+
+.items-list-error button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  background-color: #2196F3;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.items-list-error button:hover {
+  background-color: #1976D2;
+}
+
+/* T4: No pagination controls styles - removed pagination button/selector styles */
+/* All items displayed in single flat list */
