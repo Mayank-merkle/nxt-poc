@@ -47,58 +47,22 @@
   <h1>Hello, world</h1>
   <p>Barebones demo repo for LoopCoreNXT24Innovator's cloud workspace cloning POC.</p>
   
-  <h2>Items List (Paginated)</h2>
+  <h2>Items List (Unpaginated)</h2>
   <div id="list-container"></div>
-  <div class="pagination">
-    <button id="prev-btn" onclick="prevPage()">Previous</button>
-    <span class="page-info">Page <span id="current-page">1</span> of <span id="total-pages">1</span></span>
-    <button id="next-btn" onclick="nextPage()">Next</button>
-  </div>
 
   <script>
     // Sample data
     const items = Array.from({length: 50}, (_, i) => `Item ${i + 1}`);
-    const itemsPerPage = 10;
-    let currentPage = 1;
 
-    function getTotalPages() {
-      return Math.ceil(items.length / itemsPerPage);
-    }
-
-    function renderPage() {
-      const startIndex = (currentPage - 1) * itemsPerPage;
-      const endIndex = startIndex + itemsPerPage;
-      const pageItems = items.slice(startIndex, endIndex);
-
+    function renderList() {
       const container = document.getElementById('list-container');
-      container.innerHTML = pageItems.map(item => 
+      container.innerHTML = items.map(item => 
         `<div class="item">${item}</div>`
       ).join('');
-
-      document.getElementById('current-page').textContent = currentPage;
-      document.getElementById('total-pages').textContent = getTotalPages();
-
-      // Update button states
-      document.getElementById('prev-btn').disabled = currentPage === 1;
-      document.getElementById('next-btn').disabled = currentPage === getTotalPages();
-    }
-
-    function nextPage() {
-      if (currentPage < getTotalPages()) {
-        currentPage++;
-        renderPage();
-      }
-    }
-
-    function prevPage() {
-      if (currentPage > 1) {
-        currentPage--;
-        renderPage();
-      }
     }
 
     // Initial render
-    renderPage();
+    renderList();
   </script>
 </body>
 </html>
