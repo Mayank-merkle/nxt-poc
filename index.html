@@ -2,111 +2,382 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>nxt-poc</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Load More Pagination Demo</title>
   <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
     body {
-      font-family: Arial, sans-serif;
-      max-width: 800px;
-      margin: 50px auto;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #f5f5f5;
+    }
+    
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
       padding: 20px;
     }
-    .item {
-      padding: 10px;
-      margin: 5px 0;
-      background-color: #f0f0f0;
-      border-radius: 4px;
+    
+    header {
+      background-color: #fff;
+      padding: 30px;
+      margin-bottom: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     }
-    .pagination {
+    
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      color: #2c3e50;
+    }
+    
+    .subtitle {
+      color: #7f8c8d;
+      font-size: 1.1rem;
+    }
+    
+    /* List View Styles */
+    .list-view {
+      background-color: #fff;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    /* Mode Toggle Styles */
+    .mode-toggle-container {
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    
+    .mode-toggle-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    
+    .mode-toggle-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+    
+    /* Item Count Display */
+    .item-count-display {
+      margin-bottom: 15px;
+      padding: 10px;
+      background-color: #f8f9fa;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      color: #6c757d;
+      text-align: center;
+    }
+    
+    /* List Items */
+    #list-items {
+      margin-bottom: 30px;
+    }
+    
+    .list-item {
+      padding: 20px;
+      margin-bottom: 15px;
+      background-color: #f8f9fa;
+      border-radius: 6px;
+      border-left: 4px solid #007bff;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    
+    .list-item:hover {
+      transform: translateX(4px);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    .list-item:focus {
+      outline: 2px solid #007bff;
+      outline-offset: 2px;
+    }
+    
+    .item-title {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      color: #2c3e50;
+    }
+    
+    .item-description {
+      color: #555;
+      margin-bottom: 8px;
+    }
+    
+    .item-date {
+      color: #999;
+      font-size: 0.85rem;
+    }
+    
+    .empty-message {
+      text-align: center;
+      padding: 40px;
+      color: #999;
+      font-size: 1.1rem;
+    }
+    
+    /* Button Styles */
+    .btn {
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 500;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    
+    .btn:focus {
+      outline: 2px solid #0056b3;
+      outline-offset: 2px;
+    }
+    
+    .btn-primary {
+      background-color: #007bff;
+      color: white;
+    }
+    
+    .btn-primary:hover:not(:disabled) {
+      background-color: #0056b3;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,123,255,0.3);
+    }
+    
+    .btn-secondary {
+      background-color: #6c757d;
+      color: white;
+    }
+    
+    .btn-secondary:hover:not(:disabled) {
+      background-color: #545b62;
+    }
+    
+    .btn-page {
+      padding: 8px 12px;
+      min-width: 40px;
+    }
+    
+    .btn-page.active {
+      background-color: #007bff;
+      color: white;
+    }
+    
+    /* Load More Button */
+    .load-more-container {
+      text-align: center;
+      margin-top: 20px;
+    }
+    
+    .load-more-btn {
+      min-width: 200px;
+      justify-content: center;
+    }
+    
+    .load-more-btn.loading {
+      background-color: #6c757d;
+    }
+    
+    .spinner-icon {
+      display: inline-block;
+      animation: spin 1s linear infinite;
+      font-size: 1.2rem;
+    }
+    
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    
+    /* View All Button */
+    .view-all-container {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+    
+    .view-all-btn {
+      background-color: #28a745;
+      color: white;
+    }
+    
+    .view-all-btn:hover:not(:disabled) {
+      background-color: #218838;
+    }
+    
+    /* Traditional Pagination */
+    .traditional-pagination {
       display: flex;
       justify-content: center;
       align-items: center;
       gap: 10px;
-      margin-top: 20px;
+      margin-top: 30px;
+      flex-wrap: wrap;
     }
-    button {
-      padding: 8px 16px;
-      cursor: pointer;
-      background-color: #007bff;
-      color: white;
-      border: none;
-      border-radius: 4px;
+    
+    .page-numbers {
+      display: flex;
+      gap: 5px;
+      align-items: center;
     }
-    button:disabled {
-      background-color: #ccc;
-      cursor: not-allowed;
+    
+    .page-ellipsis {
+      padding: 8px 4px;
+      color: #6c757d;
     }
-    button:hover:not(:disabled) {
-      background-color: #0056b3;
+    
+    /* Error Message */
+    .error-message {
+      background-color: #fff3cd;
+      border: 1px solid #ffc107;
+      border-radius: 6px;
+      padding: 20px;
+      margin-bottom: 20px;
+      display: flex;
+      gap: 15px;
+      align-items: flex-start;
     }
-    .page-info {
-      font-weight: bold;
+    
+    .error-icon {
+      font-size: 2rem;
+    }
+    
+    .error-content {
+      flex: 1;
+    }
+    
+    .error-title {
+      color: #856404;
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+    
+    .error-details {
+      color: #856404;
+      margin-bottom: 15px;
+    }
+    
+    .error-retry-btn {
+      margin-top: 10px;
+    }
+    
+    /* Footer */
+    .page-footer {
+      margin-top: 40px;
+      padding: 20px;
+      text-align: center;
+      color: #6c757d;
+      border-top: 1px solid #e0e0e0;
+    }
+    
+    /* Screen Reader Only */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+    
+    /* Loading State */
+    .loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+    
+    .loading-spinner {
+      background-color: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .container {
+        padding: 10px;
+      }
+      
+      header {
+        padding: 20px;
+      }
+      
+      h1 {
+        font-size: 1.5rem;
+      }
+      
+      .list-view {
+        padding: 15px;
+      }
+      
+      .list-item {
+        padding: 15px;
+      }
+      
+      .traditional-pagination {
+        gap: 5px;
+      }
+      
+      .btn {
+        padding: 10px 16px;
+        font-size: 0.9rem;
+      }
     }
   </style>
 </head>
 <body>
-  <h1>Hello, world</h1>
-  <p>Barebones demo repo for LoopCoreNXT24Innovator's cloud workspace cloning POC.</p>
-  
-  <h2>Items List (Paginated)</h2>
-  <div id="list-container"></div>
-  <div class="pagination">
-    <button id="prev-btn">Previous</button>
-    <span class="page-info" id="page-info"></span>
-    <button id="next-btn">Next</button>
+  <div class="container">
+    <header>
+      <h1>Load More Pagination Demo</h1>
+      <p class="subtitle">Advanced pagination with Load More and traditional modes</p>
+    </header>
+    
+    <div id="app-container"></div>
   </div>
-
-  <script>
-    // Sample data
-    const items = Array.from({length: 50}, (_, i) => `Item ${i + 1}`);
-    const itemsPerPage = 10;
-    let currentPage = 1;
-
-    function getTotalPages() {
-      return Math.ceil(items.length / itemsPerPage);
-    }
-
-    function renderList() {
-      const container = document.getElementById('list-container');
-      const startIndex = (currentPage - 1) * itemsPerPage;
-      const endIndex = startIndex + itemsPerPage;
-      const pageItems = items.slice(startIndex, endIndex);
-      
-      container.innerHTML = pageItems.map(item => 
-        `<div class="item">${item}</div>`
-      ).join('');
-    }
-
-    function updatePagination() {
-      const totalPages = getTotalPages();
-      const pageInfo = document.getElementById('page-info');
-      const prevBtn = document.getElementById('prev-btn');
-      const nextBtn = document.getElementById('next-btn');
-      
-      pageInfo.textContent = `Page ${currentPage} of ${totalPages}`;
-      prevBtn.disabled = currentPage === 1;
-      nextBtn.disabled = currentPage === totalPages;
-    }
-
-    function goToPage(page) {
-      const totalPages = getTotalPages();
-      if (page < 1 || page > totalPages) return;
-      currentPage = page;
-      renderList();
-      updatePagination();
-    }
-
-    // Event listeners
-    document.getElementById('prev-btn').addEventListener('click', () => {
-      goToPage(currentPage - 1);
+  
+  <script type="module">
+    import { ListContainer } from './src/components/ListContainer.js';
+    
+    // Initialize the list container
+    const app = new ListContainer('app-container');
+    
+    // Cleanup on page unload
+    window.addEventListener('beforeunload', () => {
+      app.destroy();
     });
-
-    document.getElementById('next-btn').addEventListener('click', () => {
-      goToPage(currentPage + 1);
-    });
-
-    // Initial render
-    renderList();
-    updatePagination();
   </script>
 </body>
 </html>

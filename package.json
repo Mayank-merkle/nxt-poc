@@ -1,0 +1,23 @@
+{
+  "name": "load-more-pagination",
+  "version": "1.0.0",
+  "description": "Advanced pagination system with Load More and traditional modes",
+  "main": "src/api/server.js",
+  "scripts": {
+    "start": "node src/api/server.js",
+    "dev": "node src/api/server.js"
+  },
+  "keywords": [
+    "pagination",
+    "load-more",
+    "accessibility"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "express-rate-limit": "^7.1.5"
+  },
+  "devDependencies": {},
+  "type": "module"
+}
